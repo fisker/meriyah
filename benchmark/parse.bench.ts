@@ -1,3 +1,4 @@
+import { withCodSpeed } from "@codspeed/tinybench-plugin";
 import * as baseline from "meriyah-baseline";
 import * as current from "../src/index.ts";
 import { Bench } from "tinybench";
@@ -27,7 +28,7 @@ for (const { name, url } of [
   },
 ]) {
   const code = await downloadFixture(new URL(url));
-  const bench = new Bench({ name });
+  const bench = withCodSpeed(new Bench({ name }));
 
   for (const { name, parse } of [
     { name: "baseline", parse: (text: string) => baseline.parse(text) },
