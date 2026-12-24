@@ -19,7 +19,8 @@ jobs:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
       - run: bun ci
+      - uses: actions/setup-node@v7
       - uses: CodSpeedHQ/action@v5
         with:
           mode: simulation
-          run: bun run benchmark
+          run: npm run benchmark
