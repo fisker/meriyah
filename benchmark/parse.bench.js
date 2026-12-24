@@ -1,15 +1,14 @@
 import { withCodSpeed } from "@codspeed/tinybench-plugin";
 import * as baseline from "meriyah-baseline";
-import * as current from "../src/index.ts";
+// import * as current from "../src/index.ts";
 import { Bench } from "tinybench";
 import prettyBytes from "pretty-bytes";
 import fs from "node:fs";
 import * as acorn from "acorn";
 
-await import("../scripts/build.ts");
 const bundled = (await import(
   new URL("../dist/meriyah.mjs", import.meta.url).href
-)) as typeof current;
+));
 
 const cacheDirectory = new URL("../.cache/benchmark/", import.meta.url);
 
@@ -31,12 +30,12 @@ for (const { name, url } of [
   const bench = withCodSpeed(new Bench({ name }));
 
   for (const { name, parse } of [
-    { name: "baseline", parse: (text: string) => baseline.parse(text) },
-    { name: "current", parse: (text: string) => current.parse(text) },
-    { name: "current (bundled)", parse: (text: string) => bundled.parse(text) },
+    { name: "baseline", parse: (text) => baseline.parse(text) },
+    // { name: "current", parse: (text) => current.parse(text) },
+    { name: "current (bundled)", parse: (text) => bundled.parse(text) },
     {
       name: "acorn",
-      parse: (text: string) => acorn.parse(text, { ecmaVersion: "latest" }),
+      parse: (text) => acorn.parse(text, { ecmaVersion: "latest" }),
     },
   ]) {
     bench.add(name, () => {
@@ -49,13 +48,14 @@ for (const { name, url } of [
   console.table(bench.table());
 }
 
-function hash(string: string) {
+function hash(string) {
+  return '1'
   const hasher = new Bun.CryptoHasher("sha256");
   hasher.update(string);
   return hasher.digest("hex").slice(0, 7);
 }
 
-async function downloadFixture(url: URL) {
+async function downloadFixture(url) {
   const basename = `${hash(url.href)}-${url.pathname.split("/").at(-1)}`;
   const cacheFile = new URL(basename, cacheDirectory);
 
